@@ -1,0 +1,12 @@
+healthfunctionbuild
+healthfunctionbuildnprod
+healthfunctionrelease
+healthfunctionreleasenprod
+healthmicroappbuild
+healthmicroappbuildnprod
+healthmicroappsrelease
+healthmicroappsreleasenprod
+healthportalbuild
+healthportalbuildnprod
+healthportalreleasenprod
+healthportalrelease

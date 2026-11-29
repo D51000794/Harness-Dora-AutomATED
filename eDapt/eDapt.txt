@@ -1,0 +1,7 @@
+atge_edapt_backend_nprod_release
+atge_edapt_backend_nprod
+atge_edapt_js_api_nprod_release
+atge_edapt_frontend_nprod_release
+atgeedaptfrontendnprod
+atgeedaptcronjobsnprod
+atge_edapt_js_api_nprod
