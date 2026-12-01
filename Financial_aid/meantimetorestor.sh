@@ -92,6 +92,7 @@ jq -c '{
   latest_deployment_start:  (.executions[0].deployment_start // null),
   latest_deployment_end:    (.executions[0].deployment_end // null),
   executions:               (.executions // []),
+  successful_deployments:   (if .executions == null then null else ([.executions[] | select(((.status // "") | ascii_downcase) == "success" or ((.status // "") | ascii_downcase) == "succeeded")] | length) end),
   time_range_start:      .time_range.start,
   time_range_end:        .time_range.end,
   account_id:            .metadata.account_id,
