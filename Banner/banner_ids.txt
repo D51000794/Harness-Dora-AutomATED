@@ -6,3 +6,6 @@ AUCReleasePipelinenprod
 CUReleasePipelinenprod
 RUSMRUSVMReleasePipelinenprod
 WUReleasePipelinenprod
+WUReleasePipeline
+CUReleasePipeline
+AUCReleasePipeline
