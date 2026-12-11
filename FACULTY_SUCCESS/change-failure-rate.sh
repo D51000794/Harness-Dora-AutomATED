@@ -52,7 +52,8 @@ OUTPUT_FILE="$(mktemp /tmp/api_response.XXXXXX.json)"
 FINAL_FILE="${PIPELINE_ID}${INSTITUTION:+_${INSTITUTION}}_${METRICS_NAME}_$(date -u +%Y%m%d%H%M%S).ndjson"
 
 echo "Calling API for ${ORG_ID}/${PROJECT_ID}/${PIPELINE_ID}${INSTITUTION:+ (institution=${INSTITUTION})} (${START_TIME} -> ${END_TIME})..."
-if ! curl -s -f -G "${API_URL}" \
+CURL_RC=0
+HTTP_CODE="$(curl -s -G "${API_URL}" \
   --data-urlencode "project_id=${PROJECT_ID}" \
   --data-urlencode "pipeline_id=${PIPELINE_ID}" \
   --data-urlencode "org_id=${ORG_ID}" \
@@ -60,8 +61,14 @@ if ! curl -s -f -G "${API_URL}" \
   --data-urlencode "end_ts=${END_TIME}" \
   ${INSTITUTION:+--data-urlencode "institution=${INSTITUTION}"} \
   -H "accept: application/json" \
-  -o "$OUTPUT_FILE"; then
-  echo "Error: API call failed for pipeline ${PIPELINE_ID}." >&2
+  -o "$OUTPUT_FILE" -w '%{http_code}')" || CURL_RC=$?
+if (( CURL_RC != 0 )); then
+  echo "Error: API call failed for pipeline ${PIPELINE_ID}: curl exit ${CURL_RC} (7 = cannot connect to the API, 28 = timed out). URL: ${API_URL}" >&2
+  rm -f "$OUTPUT_FILE"; exit 1
+fi
+if [[ "$HTTP_CODE" != 2* ]]; then
+  echo "Error: API call failed for pipeline ${PIPELINE_ID}: HTTP ${HTTP_CODE} from ${API_URL}" >&2
+  echo "  Response: $(head -c 1500 "$OUTPUT_FILE" 2>/dev/null)" >&2
   rm -f "$OUTPUT_FILE"; exit 1
 fi
 

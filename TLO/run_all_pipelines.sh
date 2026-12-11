@@ -10,7 +10,7 @@ if [[ -f "$ENV_FILE" ]]; then
   set +a
 fi
 
-ORG_ID="${ORG_ID:-RPA}"
+ORG_ID="${ORG_ID:-TLO}"
 PROJECT_ID="${PROJECT_ID:-Build_Deploy}"
 ENVIRONMENT="${ENVIRONMENT:-dev}"
 
@@ -19,7 +19,7 @@ ENVIRONMENT="${ENVIRONMENT:-dev}"
 END_TIME="${END_TIME:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
 START_TIME="${START_TIME:-$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)}"
 export START_TIME END_TIME
-PIPELINE_LIST_FILE="${PIPELINE_LIST_FILE:-${SCRIPT_DIR}/rpa.txt}"
+PIPELINE_LIST_FILE="${PIPELINE_LIST_FILE:-${SCRIPT_DIR}/tlo.txt}"
 
 # Pacing: after every BATCH_SIZE pipelines, wait BATCH_PAUSE_SECONDS so the Harness
 # calls (and the GitHub reads behind them) are spread out. BATCH_SIZE=0 turns it off.
