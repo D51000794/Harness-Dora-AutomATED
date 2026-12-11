@@ -142,5 +142,4 @@ leadscorelostsfbqintegrationbuildnprod
 rusvmsturetentionbuildnprod
 wuopportunitiescharacteristicsdailydev
 rusvmstustreamlitebuildnprod
-BI_Test
 custunclexpropensity

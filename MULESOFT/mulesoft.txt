@@ -346,7 +346,6 @@ ccn_generic_batch_api_qa
 ccn_academics_prc_api_qa
 atge_shared_svc_gcp_sys_api_qa
 ross_banner_sys_api_qa
-Jenk_AZ
 walden_faculty_process_api
 auc_academics_batch_api
 auc_academics_prc_api
