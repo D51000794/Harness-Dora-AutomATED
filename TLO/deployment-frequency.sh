@@ -91,6 +91,7 @@ jq -c '{
     successful_deployments_count: (.deployment_frequency.successful_deployments // null),
     failed_deployments_count:  (.deployment_frequency.failed_deployments // null),
     aborted_deployments_count: (.deployment_frequency.aborted_deployments // null),
+    ignore_failed_deployments_count: (.deployment_frequency.ignore_failed_deployments // null),
     monthly_deployments:      (.deployment_frequency.monthly // []),
     time_range_days:          .deployment_frequency.time_range_days,
     start_date:               .deployment_frequency.start_date,
