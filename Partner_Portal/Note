@@ -1,0 +1,2 @@
+chmod +x *.sh
+#the pipeline never ran in harness

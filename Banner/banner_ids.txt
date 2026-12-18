@@ -9,3 +9,4 @@ WUReleasePipelinenprod
 WUReleasePipeline
 CUReleasePipeline
 AUCReleasePipeline
+BannerJobs
